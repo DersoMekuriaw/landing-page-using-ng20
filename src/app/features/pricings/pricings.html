@@ -1,0 +1,102 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header with Pricing Badge -->
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center justify-center mb-6">
+        <div class="bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-full">
+          Pricing
+        </div>
+      </div>
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">
+        Select from our affordable pricings
+      </h1>
+    </div>
+
+    <!-- Pricing Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      @for (plan of plans; track trackByPlan($index, plan)) {
+        <div 
+          class="rounded-2xl shadow-lg border p-8 relative"
+          [class]="plan.bgColor + ' ' + plan.borderColor"
+        >
+          <!-- Popular Badge -->
+          @if (plan.popular) {
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+              <div class="bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-full">
+                Most popular
+              </div>
+            </div>
+          }
+          
+          <!-- Plan Header -->
+          <div class="text-center mb-8">
+            <h3 
+              class="text-2xl font-bold mb-4"
+              [class]="plan.textColor"
+            >
+              {{ plan.name }}
+            </h3>
+            <div class="flex items-baseline justify-center mb-2">
+              <span 
+                class="text-4xl font-bold"
+                [class]="plan.textColor"
+              >
+                {{ plan.price.toLocaleString() }}
+              </span>
+              <span 
+                class="ml-2"
+                [class]="plan.name === 'Enterprise' ? 'text-gray-300' : 'text-gray-600'"
+              >
+                Birr/ {{ plan.period }}
+              </span>
+            </div>
+            <p [class]="plan.name === 'Enterprise' ? 'text-gray-300' : 'text-gray-600'">
+              {{ plan.description }}
+            </p>
+          </div>
+
+          <!-- Button -->
+          <button 
+            [class]="getButtonClasses(plan.buttonColor)"
+            (click)="selectPlan(plan)"
+          >
+            Get started
+          </button>
+
+          <!-- Features List -->
+          <ul class="space-y-4">
+            @for (feature of plan.features; track trackByFeature($index, feature)) {
+              <li class="flex items-center">
+                <!-- Check Icon -->
+                @if (feature.icon === 'check') {
+                  <svg 
+                    class="w-5 h-5 mr-3 flex-shrink-0"
+                    [class]="feature.iconColor"
+                    fill="currentColor" 
+                    viewBox="0 0 20 20"
+                  >
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                }
+                
+                <!-- Fries Icon -->
+                @if (feature.icon === 'fries') {
+                  <span 
+                    class="w-5 h-5 mr-3 flex-shrink-0"
+                    [class]="feature.iconColor"
+                  >
+                    {{ getIcon(feature.icon) }}
+                  </span>
+                }
+                
+                <span [class]="plan.name === 'Enterprise' ? 'text-gray-300' : 'text-gray-700'">
+                  {{ feature.text }}
+                </span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</div>

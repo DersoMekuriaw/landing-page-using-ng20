@@ -1,0 +1,58 @@
+<!-- Header -->
+<header class="w-full bg-white fixed top-0 z-50 border-b border-[#D7E3EC]">
+  <div class="flex items-center justify-between px-4 py-2"> <!-- 8px left/right, 16px top/bottom -->
+    
+    <!-- Logo (Left) -->
+    <div 
+      class="font-inter font-semibold text-[24px] leading-[100%] tracking-[0.15%] text-[#064E86]"
+      style="width: 132px; height: 29px;"
+    >
+      My Meyaza
+    </div>
+
+    <!-- Navigation (Centered) -->
+    <nav class="hidden md:flex flex-1 justify-center space-x-10 text-[#064E86] px-4 py-2"> <!-- 16px left/right, 8px top/bottom -->
+      <a routerLink="about" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">About</a>
+      <a routerLink="product-features" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">Features</a>
+      <a routerLink="pricings" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">Pricing</a>
+      <a routerLink="contact" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">Contact us</a>
+    </nav>
+
+    <!-- Language Selector and Auth Buttons (Right) -->
+    <div class="hidden md:flex items-center space-x-4 px-4 py-2"> <!-- 16px left/right, 8px top/bottom -->
+      <!-- Language Button -->
+      <button class=" bg-[#D7E3EC] px-2 py-1 rounded-full border border-gray-300 hover:bg-gray-100 text-[#064E86]">
+        En
+      </button>
+      
+      <!-- Auth Buttons -->
+      <button class="px-4 py-1 font-bold rounded-lg border border-[#064E86] text-[#064E86] hover:bg-blue-50">
+        Log in
+      </button>
+      <button class="px-4 py-1 rounded-lg bg-[#064E86] text-[#FAD194] hover:bg-blue-700">
+        Sign up
+      </button>
+    </div>
+
+    <!-- Mobile Menu (Hamburger) -->
+    <button class="md:hidden text-gray-700 hover:text-blue-600 focus:outline-none px-2 py-1"> <!-- 8px left/right, 4px top/bottom -->
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div *ngIf="isMenuOpen" class="absolute top-16 right-4 bg-white shadow-lg rounded-lg p-2 md:hidden w-48 z-50"> <!-- 8px all sides -->
+    <a routerLink="about" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">About</a>
+    <a routerLink="product-features" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">Features</a>
+    <a routerLink="pricings" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">Pricing</a>
+    <a routerLink="contact" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">Contact us</a>
+    
+    <div class="border-t border-gray-200 my-2"></div>
+    
+    <button class="w-full text-left px-2 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-100 mb-2">En</button>
+    <button class="w-full text-left px-4 py-1 rounded border border-[#064E86] text-[#064E86] hover:bg-blue-50 mb-2">Log in</button>
+    <button class="w-full text-left px-4 py-1 rounded bg-[#064E86] text-white hover:bg-blue-700">Sign up</button>
+  </div>
+</header>
