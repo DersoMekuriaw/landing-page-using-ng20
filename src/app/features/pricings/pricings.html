@@ -1,102 +1,253 @@
-<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
-  <div class="max-w-7xl mx-auto">
+<!-- Pricing Cards Grid -->
+<section class="pt-16 bg-white">
+  <div class="max-w-[1440px] mx-auto relative" style="padding-left:56px; padding-right:56px;">
+
     <!-- Header with Pricing Badge -->
-    <div class="text-center mb-16">
-      <div class="inline-flex items-center justify-center mb-6">
-        <div class="bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-full">
-          Pricing
+    <div class="text-center mb-[72px]">
+      <div class="inline-flex items-center justify-center gap-[10px] mb-6">
+        <div
+          class="bg-[#FAD194] text-sm font-semibold rounded-[12px] px-[16px] py-[6px] w-[86px] h-[29px] flex items-center justify-center">
+          Pricings
         </div>
       </div>
-      <h1 class="text-4xl font-bold text-gray-900 mb-4">
+
+      <h1 class="font-inter font-bold text-[32px] leading-[100%] tracking-[0%] text-[#064E86] text-center mb-4">
         Select from our affordable pricings
       </h1>
     </div>
 
     <!-- Pricing Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      @for (plan of plans; track trackByPlan($index, plan)) {
-        <div 
-          class="rounded-2xl shadow-lg border p-8 relative"
-          [class]="plan.bgColor + ' ' + plan.borderColor"
-        >
-          <!-- Popular Badge -->
-          @if (plan.popular) {
-            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
-              <div class="bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-full">
-                Most popular
+  <div class="flex flex-row justify-start gap-[24px] flex-nowrap lg:justify-start lg:items-center">
+      
+    <!-- Free Plan -->
+      <div
+        class="bg-[#F5F7FA] rounded-[12px] p-[27.52px] border border-[#D7E3EC] flex flex-col gap-[13.76px] w-[324px]">
+        <div class="flex flex-col gap-[13.76px]">
+          <div
+            class="inline-flex items-center justify-center px-[16px] py-[6px] text-[#064E86] border border-[#FAD194] rounded-[13.76px] font-inter font-bold text-[16.06px] leading-[100%] tracking-[0%] text-center self-start">
+            Free</div>
+          <div class="flex flex-col gap-[13.76px] w-[256.89849853515625px] text-left">
+            <p class="text-[27.52px] font-inter font-semibold text-[#064E86] leading-[100%]">0 Birr/month</p>
+            <p class="text-[16.06px] font-inter font-medium text-[#5A646B] leading-[100%] tracking-[0.15%]">Perfect for
+              getting started</p>
+          </div>
+        </div>
+
+        <button class="pro-cta mx-auto bg-[#064E86] text-[var(--accent)]"
+          style="background:#064E86;color:var(--accent);">Get started</button>
+
+        <ul class="flex flex-col gap-[18.35px] text-left text-[16.06px] font-inter font-medium text-gray-600">
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
               </div>
-            </div>
-          }
-          
-          <!-- Plan Header -->
-          <div class="text-center mb-8">
-            <h3 
-              class="text-2xl font-bold mb-4"
-              [class]="plan.textColor"
-            >
-              {{ plan.name }}
-            </h3>
-            <div class="flex items-baseline justify-center mb-2">
-              <span 
-                class="text-4xl font-bold"
-                [class]="plan.textColor"
-              >
-                {{ plan.price.toLocaleString() }}
-              </span>
-              <span 
-                class="ml-2"
-                [class]="plan.name === 'Enterprise' ? 'text-gray-300' : 'text-gray-600'"
-              >
-                Birr/ {{ plan.period }}
-              </span>
-            </div>
-            <p [class]="plan.name === 'Enterprise' ? 'text-gray-300' : 'text-gray-600'">
-              {{ plan.description }}
-            </p>
+            </div><span>10 GB storage</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>50 GB bandwidth</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>HDD storage type</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Basic file sharing</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>File requests (limited)</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Access across devices</span>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Pro Plan (Figma precise sizes) -->
+      <div
+        class="bg-[#064E86] rounded-[13.76px] p-[27.52px] border border-[#D7E3EC] flex flex-col gap-[27.52px] w-[337.17926025390625px] min-h-[529.747314453125px]"
+        style="box-shadow:0px 12.87px 17.15px 1.43px rgba(6,78,134,0.16); border-width:1.15px;">
+        <div class="flex flex-col gap-[27.52px]">
+          <div class="flex items-center justify-between w-[256.89849853515625px] h-[32.762420654296875px]">
+            <div class="pro-badge font-inter font-bold text-[16.06px] leading-[100%] text-center">Pro</div>
+            <div class="most-popular-badge font-inter font-medium text-[16.06px] leading-[100%] text-center">Most
+              popular</div>
           </div>
 
-          <!-- Button -->
-          <button 
-            [class]="getButtonClasses(plan.buttonColor)"
-            (click)="selectPlan(plan)"
-          >
-            Get started
-          </button>
-
-          <!-- Features List -->
-          <ul class="space-y-4">
-            @for (feature of plan.features; track trackByFeature($index, feature)) {
-              <li class="flex items-center">
-                <!-- Check Icon -->
-                @if (feature.icon === 'check') {
-                  <svg 
-                    class="w-5 h-5 mr-3 flex-shrink-0"
-                    [class]="feature.iconColor"
-                    fill="currentColor" 
-                    viewBox="0 0 20 20"
-                  >
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                  </svg>
-                }
-                
-                <!-- Fries Icon -->
-                @if (feature.icon === 'fries') {
-                  <span 
-                    class="w-5 h-5 mr-3 flex-shrink-0"
-                    [class]="feature.iconColor"
-                  >
-                    {{ getIcon(feature.icon) }}
-                  </span>
-                }
-                
-                <span [class]="plan.name === 'Enterprise' ? 'text-gray-300' : 'text-gray-700'">
-                  {{ feature.text }}
-                </span>
-              </li>
-            }
-          </ul>
+          <div class="flex flex-col gap-[13.76px] w-[256.89849853515625px] h-[65.76242065429688px] text-left">
+            <p class="text-[27.52px] font-inter font-semibold text-white leading-[100%]">1,000 Birr/month</p>
+            <p class="text-[16.06px] font-inter font-medium text-white leading-[100%] tracking-[0.15%]">For individuals
+              & freelancers</p>
+          </div>
         </div>
-      }
+
+        <button class="pro-cta mx-auto" type="button">Get started</button>
+
+        <ul
+          class="flex flex-col w-[271.8077697753906px] h-[256.89849853515625px] gap-[18.35px] text-left text-[16.06px] font-inter font-medium text-white">
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>1 TB storage</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>1 TB bandwidth</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>HDD storage type</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Unlimited file sharing</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>File requests (limited)</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Access across devices</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Business Plan (third card) -->
+      <div
+        class="bg-[#F5F7FA] rounded-[12px] p-[27.52px] border border-[#D7E3EC] flex flex-col gap-[13.76px] w-[324px]">
+        <div class="flex flex-col gap-[13.76px]">
+          <div
+            class="inline-flex items-center justify-center px-[16px] py-[6px] text-[#064E86] border border-[#FAD194] rounded-[13.76px] font-inter font-bold text-[16.06px] leading-[100%] tracking-[0%] text-center self-start">
+            Business</div>
+          <div class="flex flex-col gap-[13.76px] w-[256.89849853515625px] text-left">
+            <p class="text-[27.52px] font-inter font-semibold text-[#064E86] leading-[100%]">5,000 Birr/month</p>
+            <p class="text-[16.06px] font-inter font-medium text-[#5A646B] leading-[100%] tracking-[0.15%]">For teams &
+              small companies</p>
+          </div>
+        </div>
+
+        <button class="pro-cta mx-auto bg-[#064E86] text-[var(--accent)]"
+          style="background:#064E86;color:var(--accent);">Get started</button>
+
+        <ul class="flex flex-col gap-[18.35px] text-left text-[16.06px] font-inter font-medium text-gray-600">
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>5 TB storage</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>50 GB bandwidth</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>HDD storage type</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Basic file sharing</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>File requests (limited)</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Access across devices</span>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="bg-[#F5F7FA] rounded-[12px] p-[27.52px] border border-[#D7E3EC] flex flex-col gap-[13.76px] w-[324px]">
+        <div class="flex flex-col gap-[13.76px]">
+          <div
+            class="inline-flex items-center justify-center px-[16px] py-[6px] text-[#064E86] border border-[#FAD194] rounded-[13.76px] font-inter font-bold text-[16.06px] leading-[100%] tracking-[0%] text-center self-start">
+            Enterprise</div>
+          <div class="flex flex-col gap-[13.76px] w-[256.89849853515625px] text-left">
+            <p class="text-[27.52px] font-inter font-semibold text-[#064E86] leading-[100%]">20,000 Birr/month</p>
+            <p class="text-[16.06px] font-inter font-medium text-[#5A646B] leading-[100%] tracking-[0.15%]">Perfect for
+              getting started</p>
+          </div>
+        </div>
+        <button class="pro-cta mx-auto bg-[#064E86] text-[var(--accent)]"
+          style="background:#064E86;color:var(--accent);">Get started</button>
+        <ul class="flex flex-col gap-[18.35px] text-left text-[16.06px] font-inter font-medium text-gray-600">
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>20 TB secure storage</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>50 GB bandwidth</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>HDD storage type</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Basic file sharing</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>File requests (limited)</span>
+          </li>
+          <li class="flex items-center gap-[18.35px]">
+            <div class="pro-bullet relative flex items-center justify-center">
+              <div class="w-[10.5px] h-[7.5px] border-l-[1.5px] border-b-[1.5px] border-[#064E86] rotate-[-45deg]">
+              </div>
+            </div><span>Access across devices</span>
+          </li>
+        </ul>
+      </div>
+
     </div>
   </div>
-</div>
+</section>

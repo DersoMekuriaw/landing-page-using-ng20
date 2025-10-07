@@ -1,58 +1,68 @@
 <!-- Header -->
-<header class="w-full bg-white fixed top-0 z-50 border-b border-[#D7E3EC]">
-  <div class="flex items-center justify-between px-4 py-2"> <!-- 8px left/right, 16px top/bottom -->
-    
-    <!-- Logo (Left) -->
-    <div 
-      class="font-inter font-semibold text-[24px] leading-[100%] tracking-[0.15%] text-[#064E86]"
-      style="width: 132px; height: 29px;"
-    >
-      My Meyaza
+<style>
+  /* local styles for active underline and preventing overlap */
+  .menu-link { position: relative; }
+  .menu-link > .active-underline { display: none; }
+  .active-link > .active-underline { display: block; position: absolute; left: 0; right: 0; height: 1px; background: #D7E3EC; bottom: -1px; }
+  /* About-specific active indicator anchored to the About link (centered under it) */
+  .active-indicator { display: none; position: absolute; width:79px; height:6px; background:#FAD194; border-top-left-radius:8px; border-top-right-radius:8px; box-shadow: 0 1px 0 rgba(0,0,0,0.02); transition: left 160ms ease, top 160ms ease, opacity 120ms ease; }
+</style>
+<header #headerRef class="w-full bg-white fixed top-0 z-50 border-b border-[#D7E3EC]" style="height:80px;">
+  <div class="max-w-[1440px] mx-auto h-[80px] flex items-center justify-between px-4" #innerHeader>
+    <!-- Title (Left) -->
+    <div class="flex-shrink-0 ml-[56px]">
+      <div class="font-inter font-semibold text-[24px] leading-[100%] tracking-[0.15%] text-[#064E86] w-[132px] h-[29px]">
+        <span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap">My Meyaza</span>
+      </div>
     </div>
 
-    <!-- Navigation (Centered) -->
-    <nav class="hidden md:flex flex-1 justify-center space-x-10 text-[#064E86] px-4 py-2"> <!-- 16px left/right, 8px top/bottom -->
-      <a routerLink="about" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">About</a>
-      <a routerLink="product-features" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">Features</a>
-      <a routerLink="pricings" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">Pricing</a>
-      <a routerLink="contact" routerLinkActive="font-bold" class="hover:text-blue-600 font-medium px-2 py-1">Contact us</a>
+    <!-- Menu (Center) -->
+    <nav class="hidden lg:flex flex-1 justify-center relative">
+      <div class="flex items-center gap-8 w-[528px] h-[42px]">
+        <!-- Active About uses routerLinkActive to add an absolute 1px bottom border at header bottom -->
+        <a routerLink="about" routerLinkActive="active-link" class="menu-link flex items-center justify-center min-w-[92px] h-[42px] rounded-[12px] text-[#064E86] font-medium px-[22px] py-[11.5px] whitespace-nowrap">
+          About
+        </a>
+        <a routerLink="product-fetaures" routerLinkActive="active-link" class="menu-link flex items-center justify-center min-w-[92px] h-[42px] rounded-[12px] text-[#064E86] font-medium px-[22px] py-[11.5px] whitespace-nowrap">Features
+        </a>
+        <a routerLink="pricings" routerLinkActive="active-link" class="menu-link flex items-center justify-center min-w-[92px] h-[42px] rounded-[12px] text-[#064E86] font-medium px-[22px] py-[11.5px] whitespace-nowrap">Pricing
+        </a>
+        <a routerLink="contact-us" routerLinkActive="active-link" class="menu-link flex items-center justify-center min-w-[110px] h-[42px] rounded-[12px] text-[#064E86] font-medium px-[22px] py-[11.5px] whitespace-nowrap">Contact us
+        </a>
+      </div>
     </nav>
 
-    <!-- Language Selector and Auth Buttons (Right) -->
-    <div class="hidden md:flex items-center space-x-4 px-4 py-2"> <!-- 16px left/right, 8px top/bottom -->
-      <!-- Language Button -->
-      <button class=" bg-[#D7E3EC] px-2 py-1 rounded-full border border-gray-300 hover:bg-gray-100 text-[#064E86]">
-        En
-      </button>
-      
-      <!-- Auth Buttons -->
-      <button class="px-4 py-1 font-bold rounded-lg border border-[#064E86] text-[#064E86] hover:bg-blue-50">
-        Log in
-      </button>
-      <button class="px-4 py-1 rounded-lg bg-[#064E86] text-[#FAD194] hover:bg-blue-700">
-        Sign up
-      </button>
+    <!-- Right buttons -->
+    <div class="hidden md:flex items-center gap-6 mr-[56px]">
+      <button class="w-[40px] h-[40px] rounded-full bg-[#F0F4FA] border border-[#D7E3EC] flex items-center justify-center font-medium text-[#064E86]">En</button>
+      <button class="w-[110.5px] h-[42px] rounded-[12px] flex items-center justify-center border-2 border-[#064E86] text-[#064E86] font-bold font-medium">Log in</button>
+  <button class="w-[110.5px] h-[40px] rounded-[12px] flex items-center justify-center bg-[#064E86] text-[#FAD194] font-medium">Sign up</button>
     </div>
 
-    <!-- Mobile Menu (Hamburger) -->
-    <button class="md:hidden text-gray-700 hover:text-blue-600 focus:outline-none px-2 py-1"> <!-- 8px left/right, 4px top/bottom -->
+  <!-- Mobile Hamburger -->
+  <button aria-controls="mobile-menu" [attr.aria-expanded]="isMenuOpen" class="md:hidden text-[#064E86] hover:text-blue-600 focus:outline-none px-2 py-1" (click)="toggleMenu()">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
       </svg>
     </button>
   </div>
 
-  <!-- Mobile Dropdown -->
-  <div *ngIf="isMenuOpen" class="absolute top-16 right-4 bg-white shadow-lg rounded-lg p-2 md:hidden w-48 z-50"> <!-- 8px all sides -->
-    <a routerLink="about" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">About</a>
-    <a routerLink="product-features" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">Features</a>
-    <a routerLink="pricings" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">Pricing</a>
-    <a routerLink="contact" routerLinkActive="font-bold" class="block text-gray-700 hover:text-blue-600 font-medium py-1 px-2">Contact us</a>
-    
-    <div class="border-t border-gray-200 my-2"></div>
-    
-    <button class="w-full text-left px-2 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-100 mb-2">En</button>
-    <button class="w-full text-left px-4 py-1 rounded border border-[#064E86] text-[#064E86] hover:bg-blue-50 mb-2">Log in</button>
-    <button class="w-full text-left px-4 py-1 rounded bg-[#064E86] text-white hover:bg-blue-700">Sign up</button>
+  <!-- Mobile Dropdown (use class binding instead of *ngIf for Angular 20-friendly template) -->
+  <div id="mobile-menu" [attr.aria-hidden]="!isMenuOpen" [class.hidden]="!isMenuOpen" class="absolute left-0 right-0 top-[80px] bg-white shadow-lg rounded-b-lg p-4 md:hidden z-50 border-b border-[#D7E3EC]">
+    <nav class="flex flex-col space-y-2">
+      <a routerLink="about" (click)="isMenuOpen=false" class="block text-[#064E86] hover:text-blue-600 py-3 px-4 rounded text-center">About</a>
+      <a routerLink="product-features" (click)="isMenuOpen=false" class="block text-[#064E86] hover:text-blue-600 py-3 px-4 rounded text-center">Features</a>
+      <a routerLink="pricings" (click)="isMenuOpen=false" class="block text-[#064E86] hover:text-blue-600 py-3 px-4 rounded text-center">Pricing</a>
+      <a routerLink="contact" (click)="isMenuOpen=false" class="block text-[#064E86] hover:text-blue-600 py-3 px-4 rounded text-center">Contact us</a>
+    </nav>
+    <div class="border-t border-gray-200 my-3"></div>
+    <div class="flex flex-col space-y-2">
+      <button class="w-full text-left px-4 py-3 rounded border border-[#D7E3EC] text-[#064E86] hover:bg-blue-50">En</button>
+      <button class="w-full text-left px-4 py-3 rounded border border-[#064E86] text-[#064E86] hover:bg-blue-50">Log in</button>
+      <button class="w-full text-left px-4 py-3 rounded bg-[#064E86] text-[#FAD194] hover:bg-blue-700">Sign up</button>
+    </div>
   </div>
+
+  <!-- Header-level active indicator (positioned at header bottom and moves under the active link) -->
+  <div #activeIndicator class="active-indicator" aria-hidden="true"></div>
 </header>

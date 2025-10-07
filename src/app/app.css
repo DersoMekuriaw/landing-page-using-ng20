@@ -1,0 +1,91 @@
+/* App-level helper styles */
+:root{
+	--brand-blue:#064E86;
+	--muted:#5A646B;
+	--accent:#FAD194;
+}
+
+body{
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.pricing-badge{
+	background: var(--accent);
+	color:#303E47;
+	border-radius:12px;
+	padding:6px 16px;
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+}
+
+.pricing-title{
+	color: var(--brand-blue);
+	font-weight:700;
+}
+
+.card-shadow{
+	box-shadow: 0px 12.87px 17.15px 1.43px rgba(6,78,134,0.16);
+}
+
+.card-bullet{
+	width:24px;height:24px;border-radius:9999px;border:0.6px solid #D7E3EC;display:inline-flex;align-items:center;justify-content:center;background:#fff;
+}
+
+/* Pro card exact styles from Figma */
+.pro-badge{
+	width:63.69978332519531px;
+	height:32.762420654296875px;
+	gap:11.47px;
+	border-radius:13.76px;
+	border:1.15px solid #FAD194;
+	padding:6.88px 18.35px;
+	background: transparent;
+	color: #FFFFFF;
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	font-weight:700;
+	font-size:16.06px;
+}
+
+.most-popular-badge{
+	width:136.6997833251953px;
+	height:32.762420654296875px;
+	border-radius:13.76px;
+	padding:6.88px 18.35px;
+	background: rgba(245,247,250,0.234); /* #F5F7FA3B */
+	color: #F5F7FA;
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	font-weight:400;
+	font-size:16.06px;
+	white-space:nowrap;
+}
+
+.pro-cta{
+	width:282.12957763671875px;
+	height:45.87472915649414px;
+	border-radius:13.76px;
+	padding:17.2px 34.41px;
+	background:#F5F7FA;
+	box-shadow: 0px 6.88px 13.76px 1.15px rgba(6,78,134,0.08);
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	font-weight:700;
+	font-size:18.35px;
+	color:#064E86;
+}
+
+.pro-bullet{
+	width:27.524837493896484px;
+	height:27.524837493896484px;
+	border-radius:68.81px;
+	border:0.69px solid #D7E3EC;
+	background:#F0F4FA;
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+}
